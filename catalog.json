@@ -5,6 +5,19 @@
   },
   "configs": [
     {
+      "name": "ArabicWalls Pro",
+      "versionName": "1.0",
+      "apps": [
+        {
+          "packageName": "com.mahmoudzadah.app.arabic.wallpapers"
+        }
+      ],
+      "downloadUrl": "configs/com.mahmoudzadah.app.arabic.wallpapers/arabicwalls-pro.json",
+      "author": "RHineIx",
+      "description": "Unlock prp",
+      "testedAppVersion": "3.8.8"
+    },
+    {
       "name": "Dark Tunnel Ad",
       "versionName": "1.0",
       "apps": [
