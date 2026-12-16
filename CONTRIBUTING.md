@@ -1,5 +1,13 @@
 # Contributing a configuration
 
+The easiest way is the [submission page](https://rhineix.github.io/Umbra/submit/)
+(or the [issue form](https://github.com/RHineIx/Umbra-Configs/issues/new?template=add-config.yml)):
+export your config from Umbra, submit it, and a maintainer approves it
+with the `approved` label, which publishes it to the catalog
+automatically. No forking, no pull request.
+
+Pull requests are also welcome, under these rules:
+
 - One configuration per pull request, one file per configuration:
   `configs/<package>/<slug>.json` where `<slug>` is lowercase words joined
   by hyphens. The folder must be one of the packages in the config.

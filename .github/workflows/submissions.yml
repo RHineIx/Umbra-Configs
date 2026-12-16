@@ -1,0 +1,91 @@
+name: Submissions
+
+on:
+  issues:
+    types: [opened, labeled]
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  labels:
+    if: github.event.action == 'opened'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ensure submission labels exist
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          gh label create config-request --repo "$REPO" --force \
+            --description "Configuration submitted for the catalog" --color 405373
+          gh label create approved --repo "$REPO" --force \
+            --description "Maintainer approved: publish to the catalog" --color 0e8a16
+
+  publish:
+    if: >-
+      github.event.action == 'labeled' &&
+      github.event.label.name == 'approved' &&
+      github.event.issue.state == 'open'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Apply the approved configuration
+        id: apply
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
+        run: |
+          set +e
+          path="$(python3 tools/apply_issue.py 2>apply-error.txt)"
+          code=$?
+          set -e
+          if [ $code -ne 0 ]; then
+            echo "error=$(cat apply-error.txt)" >> "$GITHUB_OUTPUT"
+            exit 1
+          fi
+          echo "path=$path" >> "$GITHUB_OUTPUT"
+
+      - name: Regenerate the catalog index
+        run: python3 tools/build_catalog.py
+
+      - name: Commit and push
+        env:
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          CONFIG_PATH: ${{ steps.apply.outputs.path }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add configs catalog.json
+          git commit -m "Add configuration from issue #$ISSUE_NUMBER" \
+            -m "Published $CONFIG_PATH after maintainer approval."
+          git push origin main
+
+      - name: Thank the contributor and close
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          CONFIG_PATH: ${{ steps.apply.outputs.path }}
+        run: |
+          gh issue comment "$ISSUE_NUMBER" --repo "$REPO" --body \
+            "Published to the catalog as \`$CONFIG_PATH\`. Thank you for contributing!"
+          gh issue close "$ISSUE_NUMBER" --repo "$REPO" --reason completed
+
+      - name: Report validation failure
+        if: failure() && steps.apply.outputs.error != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          APPLY_ERROR: ${{ steps.apply.outputs.error }}
+        run: |
+          gh issue comment "$ISSUE_NUMBER" --repo "$REPO" --body \
+            "This submission could not be published: $APPLY_ERROR
+
+          Please fix it and ask a maintainer to re-apply the \`approved\` label."
+          gh issue edit "$ISSUE_NUMBER" --repo "$REPO" --remove-label approved

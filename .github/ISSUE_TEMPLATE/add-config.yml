@@ -1,0 +1,42 @@
+name: Add a configuration
+description: Submit a custom-hook configuration to the Umbra catalog. No forking needed.
+title: "[Config] "
+labels: [config-request]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Configuration name
+      placeholder: Example Pro
+    validations:
+      required: true
+  - type: input
+    id: package
+    attributes:
+      label: App package
+      placeholder: com.example.app
+    validations:
+      required: true
+  - type: input
+    id: author
+    attributes:
+      label: Your name
+      placeholder: Shown in the catalog
+  - type: input
+    id: tested
+    attributes:
+      label: Tested app version
+      placeholder: 3.2.1
+  - type: input
+    id: description
+    attributes:
+      label: What does it do?
+      placeholder: Unlocks Pro features and removes ads
+  - type: textarea
+    id: config
+    attributes:
+      label: Configuration JSON
+      description: Export it from Umbra (Library → ⋮ → Export JSON) and paste the whole document.
+      render: json
+    validations:
+      required: true
