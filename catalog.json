@@ -76,6 +76,19 @@
       "author": "RHineIx",
       "description": "Unlocks Showly premium features.",
       "testedAppVersion": "3.73.0"
+    },
+    {
+      "name": "vpnify Pro",
+      "versionName": "1.0",
+      "apps": [
+        {
+          "packageName": "com.vpn.free.hotspot.secure.vpnify"
+        }
+      ],
+      "downloadUrl": "configs/com.vpn.free.hotspot.secure.vpnify/vpnify-pro.json",
+      "author": "RHineIx",
+      "description": "Unlocks vpnify Premium. If Premium does not activate right away, clear the app data once and reopen it.",
+      "testedAppVersion": "2.3.2"
     }
   ]
 }

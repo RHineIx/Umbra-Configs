@@ -1,0 +1,97 @@
+{
+  "format": "umbra.hooks",
+  "schemaVersion": 1,
+  "name": "vpnify Pro",
+  "packages": [
+    "com.vpn.free.hotspot.secure.vpnify"
+  ],
+  "rules": [
+    {
+      "name": "Subscription Active (Update-proof)",
+      "lookup": "TEXT",
+      "targetKind": "METHOD",
+      "owner": "",
+      "method": "",
+      "needle": "subscription_active",
+      "parameters": "",
+      "matchParameters": false,
+      "consecutive": false,
+      "returnType": "Z",
+      "flags": [
+        "public",
+        "static"
+      ],
+      "selection": "UNIQUE",
+      "index": "",
+      "action": "TRUE",
+      "value": "",
+      "count": "0",
+      "opcodes": ""
+    },
+    {
+      "name": "Auto Renewing Subscription (Update-proof)",
+      "lookup": "TEXT",
+      "targetKind": "METHOD",
+      "owner": "",
+      "method": "",
+      "needle": "is_auto_renewing_subscription",
+      "parameters": "",
+      "matchParameters": false,
+      "consecutive": false,
+      "returnType": "Z",
+      "flags": [
+        "public",
+        "static"
+      ],
+      "selection": "UNIQUE",
+      "index": "",
+      "action": "TRUE",
+      "value": "",
+      "count": "0",
+      "opcodes": ""
+    },
+    {
+      "name": "Force Subscription LiveData True (Update-proof)",
+      "lookup": "TEXT",
+      "targetKind": "METHOD",
+      "owner": "",
+      "method": "",
+      "needle": "subscription_active",
+      "parameters": "Z\nZ",
+      "matchParameters": true,
+      "consecutive": false,
+      "returnType": "V",
+      "flags": [
+        "public"
+      ],
+      "selection": "UNIQUE",
+      "index": "",
+      "action": "BEFORE",
+      "value": "{\"0\":true}",
+      "count": "2",
+      "opcodes": ""
+    },
+    {
+      "name": "Force Auto-Renew LiveData True (Update-proof)",
+      "lookup": "TEXT",
+      "targetKind": "METHOD",
+      "owner": "",
+      "method": "",
+      "needle": "is_auto_renewing_subscription",
+      "parameters": "Z",
+      "matchParameters": true,
+      "consecutive": false,
+      "returnType": "V",
+      "flags": [
+        "public",
+        "static"
+      ],
+      "selection": "UNIQUE",
+      "index": "",
+      "action": "BEFORE",
+      "value": "{\"0\":true}",
+      "count": "1",
+      "opcodes": ""
+    }
+  ]
+}
