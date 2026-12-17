@@ -52,6 +52,19 @@
       "description": "Unlocks Pydroid 3 premium features."
     },
     {
+      "name": "RaspController Pro",
+      "versionName": "1.0",
+      "apps": [
+        {
+          "packageName": "it.Ettore.raspcontroller"
+        }
+      ],
+      "downloadUrl": "configs/it.Ettore.raspcontroller/raspcontroller-pro.json",
+      "author": "RHineIx",
+      "description": "Unlocks RaspController PRO. Important: if the app crashes on launch, add it to LSPosed Settings > Disable inline hooks (Pairip native check) and keep it in Umbra's scope.",
+      "testedAppVersion": "7.0.2"
+    },
+    {
       "name": "Showly Pro",
       "versionName": "1.0",
       "apps": [

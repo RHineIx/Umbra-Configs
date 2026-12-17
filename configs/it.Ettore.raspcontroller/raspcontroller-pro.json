@@ -1,0 +1,104 @@
+{
+  "format": "umbra.hooks",
+  "schemaVersion": 1,
+  "name": "RaspController Pro",
+  "packages": [
+    "it.Ettore.raspcontroller"
+  ],
+  "rules": [
+    {
+      "name": "Pairip license check",
+      "lookup": "CLASS_NEUTRALIZE",
+      "owner": "",
+      "method": "",
+      "needle": "PAYWALL_INTENT",
+      "parameters": "",
+      "matchParameters": false,
+      "consecutive": false,
+      "returnType": "",
+      "flags": [],
+      "selection": "ALL",
+      "index": "",
+      "action": "FALSE",
+      "value": "",
+      "count": "",
+      "opcodes": "",
+      "enabled": true,
+      "targetKind": "METHOD",
+      "condition": "",
+      "trace": false,
+      "group": "",
+      "maxClasses": "",
+      "maxPerClass": "",
+      "maxTotal": "32",
+      "excludeLibraryClasses": true,
+      "fallbackOwner": "com.pairip.licensecheck.LicenseClient",
+      "namePatterns": "checkLicense\nPaywall\nErrorDialog",
+      "deferUntilAppInit": false
+    },
+    {
+      "name": "License Type PRO (Update-proof)",
+      "lookup": "TEXT",
+      "targetKind": "METHOD",
+      "owner": "",
+      "method": "",
+      "needle": "SETTINGS_TYPE",
+      "parameters": "",
+      "matchParameters": false,
+      "consecutive": false,
+      "returnType": "I",
+      "flags": [
+        "public"
+      ],
+      "selection": "UNIQUE",
+      "index": "",
+      "action": "INT",
+      "value": "7955",
+      "count": "0",
+      "opcodes": ""
+    },
+    {
+      "name": "Bypass Play Check JNI",
+      "lookup": "EXACT",
+      "targetKind": "METHOD",
+      "owner": "Lit/ettoregallina/androidutils/jni/AndroidUtilsNativeLib;",
+      "method": "b874rdFromJNI",
+      "needle": "",
+      "parameters": "Landroid/content/Context;\nLjava/lang/String;",
+      "matchParameters": true,
+      "consecutive": false,
+      "returnType": "F",
+      "flags": [
+        "public",
+        "static"
+      ],
+      "selection": "UNIQUE",
+      "index": "",
+      "action": "FLOAT",
+      "value": "5.0",
+      "count": "2",
+      "opcodes": ""
+    },
+    {
+      "name": "Is Pro Mode",
+      "lookup": "EXACT",
+      "targetKind": "METHOD",
+      "owner": "Lj1;",
+      "method": "q",
+      "needle": "",
+      "parameters": "",
+      "matchParameters": false,
+      "consecutive": false,
+      "returnType": "Z",
+      "flags": [
+        "public"
+      ],
+      "selection": "UNIQUE",
+      "index": "",
+      "action": "TRUE",
+      "value": "",
+      "count": "0",
+      "opcodes": ""
+    }
+  ]
+}
