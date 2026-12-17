@@ -78,6 +78,19 @@
       "testedAppVersion": "3.73.0"
     },
     {
+      "name": "Truecaller Pro",
+      "versionName": "1.0",
+      "apps": [
+        {
+          "packageName": "com.truecaller"
+        }
+      ],
+      "downloadUrl": "configs/com.truecaller/truecaller-pro.json",
+      "author": "RHineIx",
+      "description": "Unlocks Truecaller Premium (Gold) and disables ads.",
+      "testedAppVersion": "26.49.9"
+    },
+    {
       "name": "vpnify Pro",
       "versionName": "1.0",
       "apps": [
