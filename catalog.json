@@ -38,6 +38,31 @@
       ],
       "downloadUrl": "configs/com.mahmoudzadah.glassifywidgets/glassify-pro.json",
       "author": "RHineIx"
+    },
+    {
+      "name": "Pydroid 3 Pro",
+      "versionName": "1.0",
+      "apps": [
+        {
+          "packageName": "ru.iiec.pydroid3"
+        }
+      ],
+      "downloadUrl": "configs/ru.iiec.pydroid3/pydroid3-pro.json",
+      "author": "RHineIx",
+      "description": "Unlocks Pydroid 3 premium features."
+    },
+    {
+      "name": "Showly Pro",
+      "versionName": "1.0",
+      "apps": [
+        {
+          "packageName": "com.michaldrabik.showly2"
+        }
+      ],
+      "downloadUrl": "configs/com.michaldrabik.showly2/showly-pro.json",
+      "author": "RHineIx",
+      "description": "Unlocks Showly premium features.",
+      "testedAppVersion": "3.73.0"
     }
   ]
 }

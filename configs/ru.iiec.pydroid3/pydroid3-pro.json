@@ -1,0 +1,44 @@
+{
+  "format": "umbra.hooks",
+  "schemaVersion": 1,
+  "name": "Pydroid 3 Pro",
+  "packages": [
+    "ru.iiec.pydroid3"
+  ],
+  "mainProcessOnly": false,
+  "rules": [
+    {
+      "name": "Premium controller",
+      "lookup": "CONTROLLER",
+      "owner": "",
+      "method": "",
+      "needle": "",
+      "parameters": "",
+      "matchParameters": false,
+      "consecutive": false,
+      "returnType": "",
+      "flags": [],
+      "selection": "ALL",
+      "index": "",
+      "action": "TRUE",
+      "value": "",
+      "count": "",
+      "opcodes": "",
+      "enabled": true,
+      "targetKind": "METHOD",
+      "condition": "",
+      "trace": false,
+      "group": "pydroid",
+      "maxClasses": "8",
+      "maxPerClass": "64",
+      "maxTotal": "128",
+      "excludeLibraryClasses": true,
+      "anchorMethod": "",
+      "firstClassOnly": false,
+      "fallbackOwner": "",
+      "namePatterns": "",
+      "parameterClass": "com.google.android.material.navigation.NavigationView",
+      "excludeOwnerContains": "Activity"
+    }
+  ]
+}
