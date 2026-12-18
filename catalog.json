@@ -91,6 +91,15 @@
       "testedAppVersion": "26.49.9"
     },
     {
+      "name": "Universal Ad Block",
+      "versionName": "1.0",
+      "type": "template",
+      "apps": [],
+      "downloadUrl": "templates/universal-ad-block.json",
+      "author": "RHineIx",
+      "description": "Blocks ads from the major networks — AdMob, Unity Ads, AppLovin MAX, ironSource, Meta, Vungle, Chartboost and StartApp. Apply it to any app or game. Rewarded ads are blocked too."
+    },
+    {
       "name": "vpnify Pro",
       "versionName": "1.0",
       "apps": [
