@@ -40,6 +40,18 @@
       "author": "RHineIx"
     },
     {
+      "name": "Pinterest Ad Block",
+      "versionName": "1.0",
+      "apps": [
+        {
+          "packageName": "com.pinterest"
+        }
+      ],
+      "downloadUrl": "configs/com.pinterest/pinterest-ad-block.json",
+      "author": "RHineIx",
+      "testedAppVersion": "14.47.0"
+    },
+    {
       "name": "Pydroid 3 Pro",
       "versionName": "1.0",
       "apps": [
